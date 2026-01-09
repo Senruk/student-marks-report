@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Marks Entry</title>
+  <style>
+    body { font-family: Arial; background:#f9f9f9; }
+    .container {
+      width: 500px;
+      margin: auto;
+      margin-top: 30px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 2px 2px 10px gray;
+    }
+    table {
+      width: 100%;
+      margin-top: 15px;
+    }
+    td {
+      padding: 8px;
+    }
+    input {
+      width: 80px;
+    }
+    button {
+      background: green;
+      color: white;
+      border: none;
+      padding: 10px;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+    button:hover { background: darkgreen; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Enter Marks</h2>
+
+    <h3>Semester 1</h3>
+    <table>
+      <tr><td>Maths</td><td><input type="number" id="maths"></td></tr>
+      <tr><td>English</td><td><input type="number" id="eng1"></td></tr>
+      <tr><td>PE</td><td><input type="number" id="pe"></td></tr>
+      <tr><td>Total</td><td><input type="text" id="total1" readonly></td></tr>
+    </table>
+
+    <h3>Semester 2</h3>
+    <table>
+      <tr><td>Science</td><td><input type="number" id="sci"></td></tr>
+      <tr><td>English</td><td><input type="number" id="eng2"></td></tr>
+      <tr><td>Project</td><td><input type="number" id="proj"></td></tr>
+      <tr><td>Total</td><td><input type="text" id="total2" readonly></td></tr>
+    </table>
+
+    <button onclick="calculate()">Calculate</button>
+  </div>
+
+  <script>
+    function calculate() {
+      let maths = Number(document.getElementById("maths").value);
+      let eng1 = Number(document.getElementById("eng1").value);
+      let pe = Number(document.getElementById("pe").value);
+      let sci = Number(document.getElementById("sci").value);
+      let eng2 = Number(document.getElementById("eng2").value);
+      let proj = Number(document.getElementById("proj").value);
+
+      let total1 = maths + eng1 + pe;
+      let total2 = sci + eng2 + proj;
+      let finalTotal = total1 + total2;
+      let avg = finalTotal / 6;
+
+      document.getElementById("total1").value = total1;
+      document.getElementById("total2").value = total2;
+
+      localStorage.setItem("total1", total1);
+      localStorage.setItem("total2", total2);
+      localStorage.setItem("finalTotal", finalTotal);
+      localStorage.setItem("avg", avg.toFixed(2));
+
+      let grade = "";
+      if (avg < 40) grade = "D";
+      else if (avg < 60) grade = "C";
+      else if (avg < 75) grade = "B";
+      else grade = "A";
+
+      localStorage.setItem("grade", grade);
+
+      window.location.href = "report.html";
+    }
+  </script>
+</body>
+</html>

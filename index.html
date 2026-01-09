@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Details</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-color: #f0f0f0;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      width: 400px;
+      margin: auto;
+      margin-top: 50px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 2px 2px 10px gray;
+    }
+    h2 {
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+    }
+    button {
+      background: blue;
+      color: white;
+      border: none;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: darkblue;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Student Details</h2>
+    <form id="detailsForm">
+      <label>Full Name:</label>
+      <input type="text" id="name" required>
+
+      <label>Address:</label>
+      <input type="text" id="address" required>
+
+      <label>Study Type:</label>
+      <select id="studyType" required onchange="updateDuration()">
+        <option value="">Select</option>
+        <option value="short">Short Term</option>
+        <option value="full">Full Time</option>
+      </select>
+
+      <div id="durationDiv"></div>
+
+      <button type="submit">Next</button>
+    </form>
+  </div>
+
+  <script>
+    function updateDuration() {
+      let type = document.getElementById("studyType").value;
+      let div = document.getElementById("durationDiv");
+      div.innerHTML = "";
+      if (type === "short") {
+        div.innerHTML = "<label>Months:</label><select id='duration'><option value='3'>3</option><option value='6'>6</option></select>";
+      } else if (type === "full") {
+        div.innerHTML = "<label>Years:</label><select id='duration'><option value='2'>2</option><option value='3'>3</option><option value='5'>5</option></select>";
+      }
+    }
+
+    document.getElementById("detailsForm").onsubmit = function(e) {
+      e.preventDefault();
+      let name = document.getElementById("name").value;
+      let address = document.getElementById("address").value;
+      let studyType = document.getElementById("studyType").value;
+      let duration = document.getElementById("duration").value;
+
+      localStorage.setItem("name", name);
+      localStorage.setItem("address", address);
+      localStorage.setItem("studyType", studyType);
+      localStorage.setItem("duration", duration);
+
+      window.location.href = "marks.html";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Final Report</title>
+  <style>
+    body { font-family: Arial; background:#eef; }
+    .container {
+      width: 500px;
+      margin: auto;
+      margin-top: 50px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 2px 2px 10px gray;
+    }
+    h2 { text-align: center; }
+    p { margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Student Report</h2>
+    <p><b>Name:</b> <span id="name"></span></p>
+    <p><b>Address:</b> <span id="address"></span></p>
+    <p><b>Study Type:</b> <span id="studyType"></span></p>
+    <p><b>Duration:</b> <span id="duration"></span></p>
+
+    <hr>
+
+    <p><b>Semester 1 Total:</b> <span id="total1"></span></p>
+    <p><b>Semester 2 Total:</b> <span id="total2"></span></p>
+    <p><b>Final Total:</b> <span id="finalTotal"></span></p>
+    <p><b>Average:</b> <span id="avg"></span></p>
+    <p><b>Grade:</b> <span id="grade"></span></p>
+  </div>
+
+  <script>
+    document.getElementById("name").innerText = localStorage.getItem("name");
+    document.getElementById("address").innerText = localStorage.getItem("address");
+    document.getElementById("studyType").innerText = localStorage.getItem("studyType") === "short" ? "Short Term" : "Full Time";
+    document.getElementById("duration").innerText = localStorage.getItem("duration") + (localStorage.getItem("studyType")==="short" ? " months" : " years");
+    document.getElementById("total1").innerText = localStorage.getItem("total1");
+    document.getElementById("total2").innerText = localStorage.getItem("total2");
+    document.getElementById("finalTotal").innerText = localStorage.getItem("finalTotal");
+    document.getElementById("avg").innerText = localStorage.getItem("avg");
+    document.getElementById("grade").innerText = localStorage.getItem("grade");
+  </script>
+</body>
+</html>
